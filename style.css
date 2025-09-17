@@ -1,0 +1,160 @@
+  :root {
+      --primary: #1D4ED8;   /* أزرق أساسي */
+      --primary-dark: #1E40AF;
+      --text: #374151;      /* رمادي غامق */
+      --bg: #fff;
+      --shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {font-family:'Cairo', sans-serif; background:#f9fafb;}
+
+    /* الناف بار */
+    nav {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:1rem 5%;
+      background:var(--bg);
+      position:fixed;
+      top:0; width:100%;
+      box-shadow:var(--shadow);
+      z-index:1000;
+    }
+
+/* شفاف النااف */
+nav {
+  position: fixed; /* لتبقى الناف بار فوق الصفحة عند التمرير */
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4); /* الشفافية: 0 = شفاف تماماً، 1 = معتم */
+  color: #fff;
+  z-index: 1000;
+  transition: background 0.3s ease;
+}
+
+/* عند التمرير يمكن تغير الشفافية لجعلها أكثر وضوحًا */
+nav.scrolled {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+
+
+    /* الشعار */
+    .logo-container {display:flex; align-items:center; gap:0.7rem;}
+    .logo {
+      width:45px; height:45px;
+      
+      background:linear-gradient(135deg,var(--primary),#3B82F6);
+      border-radius:8px; color:#fff; font-weight:bold;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .logo-text {font-size:20px; font-weight:700; color:var(--text);}
+   /* animation for logo */
+.logo {
+  height: 45px;
+  width: auto;
+  opacity: 0;
+  transform: scale(0.8);
+  animation: logoFadeIn 1s ease-out forwards;
+}
+
+@keyframes logoFadeIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+    
+    /* الروابط */
+    .nav-links {display:flex; list-style:none; gap:2rem;}
+    .nav-links a {
+      text-decoration:none; color:var(--text); font-size:16px; font-weight:500;
+      position:relative; transition:color 0.3s ease;
+    }
+    .nav-links a:hover {color:var(--primary);}
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-5px; left:0; width:0; height:2px;
+      background:var(--primary); transition:width 0.3s ease;
+    }
+    .nav-links a:hover::after {width:100%;}
+    .nav-links a.active {color:var(--primary);}
+    .nav-links a.active::after {width:100%;}
+
+    /* اللغة */
+    .language-switcher {display:flex; align-items:center; gap:0.4rem; cursor:pointer;}
+    .language-switcher img {width:24px; height:16px; border-radius:2px;}
+    .language-text {font-size:15px; font-weight:500; color:var(--text);}
+
+/* Hero Section */
+.hero-slider {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-slider .slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease, transform 10s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-slider .slide.active {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.hero-slider .overlay {
+  text-align: center;
+  color: #fff;
+  background: rgba(0,0,0,0.4);
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.hero-slider h1 {
+  font-family: 'Cairo', sans-serif;
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.hero-slider p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+.hero-slider .btn {
+  display: inline-block;
+  padding: 10px 25px;
+  font-size: 1rem;
+  background-color: #ff6600;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.hero-slider .btn:hover {
+  background-color: #e65c00;
+}
+
+
+
+    

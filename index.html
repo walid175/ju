@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقاولات الرياض | الشركة الرائدة في مجال البناء</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #1D4ED8;
+    --primary-dark: #1E40AF;
+    --secondary: #FF6B35;
+    --secondary-dark: #E65C00;
+    --text: #2D3748;
+    --bg: #fff;
+    --overlay: rgba(0, 0, 0, 0.5);
+    --transition: all 0.4s ease;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;color:var(--text);line-height:1.6;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+
+/* النافبار الشفاف */
+nav{
+    position:fixed;top:0;left:0;width:100%;padding:18px 5%;
+    display:flex;justify-content:space-between;align-items:center;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    z-index:1000;
+    transition: var(--transition);
+}
+nav.scrolled{
+    background: rgba(255,255,255,0.98);
+    backdrop-filter: blur(16px);
+    box-shadow:0 4px 20px rgba(0,0,0,0.12);
+}
+.logo-container{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.logo{width:50px;height:50px;border-radius:20px;overflow:hidden;background: linear-gradient(135deg, var(--primary), var(--primary-dark));display:flex;align-items:center;justify-content:center;}
+.logo img{width:70%;height:70%;object-fit:contain;}
+.logo-text{font-size:28px;font-weight:800;color:#fff;}
+
+
+
+/* تصميم الشعار العصري */
+.logo-header {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* المسافة بين الشعار والنص */
+  padding: 20px 5%;
+}
+
+.logo-img img {
+  width: 80px; /* حجم الشعار */
+  height: 80px;
+  object-fit: contain;
+  border-radius: 40px;
+}
+
+.logo-text h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1E40AF; /* لون النص */
+  margin-bottom: 5px;
+}
+
+.logo-text p {
+  font-size: 16px;
+  color: #555; /* لون النص الفرعي */
+  margin: 0;
+}
+
+/* روابط النافبار */
+.nav-links{display:flex;gap:25px;}
+.nav-links a{font-weight:600;font-size:17px;padding:10px 0;color:white;position:relative;transition:var(--transition);}
+.nav-links a.active{color:var(--secondary);}
+.nav-links a:hover{color:var(--secondary);}
+.nav-links a::after{content:'';position:absolute;bottom:0;right:0;width:0;height:3px;background:var(--secondary);border-radius:2px;transition:var(--transition);}
+.nav-links a.active::after,.nav-links a:hover::after{width:100%;}
+
+/* مبدل اللغة */
+.language-switcher{display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 16px;border-radius:10px;background: rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);}
+.language-switcher img{width:26px;height:18px;border-radius:2px;}
+.language-text{font-size:16px;font-weight:600;color:white;}
+
+/* Hero Section */
+.hero-slider{position:relative;height:100vh;overflow:hidden;}
+.hero-slider .slide{
+    position:absolute;width:100%;height:100%;top:0;left:0;
+    background-size:cover;background-position:center;
+    opacity:0;transition:opacity 1.5s ease, transform 20s ease;
+    display:flex;align-items:center;justify-content:center;
+    transform: scale(1.15);
+}
+.hero-slider .slide.active{opacity:1;transform:scale(1.05);}
+.hero-slider .overlay{
+    text-align:center;color:#fff;padding:50px;border-radius:20px;max-width:850px;margin:0 20px;
+}
+.hero-slider h1{
+    font-size:4rem;margin-bottom:20px;font-weight:800;line-height:1.2;
+    background: linear-gradient(to right, #fff, #FFD700);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-slider p{font-size:1.5rem;margin-bottom:35px;}
+.hero-slider .btn{
+    display:inline-block;padding:16px 40px;font-size:1.2rem;font-weight:700;background-color:var(--secondary);
+    color:#fff;border-radius:50px;text-decoration:none;transition:var(--transition);box-shadow:0 5px 20px rgba(230,92,0,0.5);
+}
+.hero-slider .btn:hover{background-color:var(--secondary-dark);transform:translateY(-5px);box-shadow:0 8px 25px rgba(230,92,0,0.6);}
+
+/* مؤشرات الشرائح */
+.slide-indicators{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;gap:15px;z-index:10;}
+.slide-indicator{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.5);cursor:pointer;transition:var(--transition);}
+.slide-indicator.active{background:#fff;transform:scale(1.4);border-color:rgba(255,255,255,0.8);}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <!-- شعار الشركة -->
+<div class="logo-header">
+  <div class="logo-img">
+    <img src="logo.png" alt="شعار شركة مقاولات الرياض">
+  </div>
+  <div class="logo-text">
+    <h1>مقاولات الرياض</h1>
+    <p>الشركة الرائدة في مجال البناء في المملكة العربية السعودية</p>
+  </div>
+</div>
+
+    <ul class="nav-links">
+        <li><a href="#" class="active">الرئيسية</a></li>
+        <li><a href="#">من نحن</a></li>
+        <li><a href="#">خدماتنا</a></li>
+        <li><a href="#">مشاريعنا</a></li>
+        <li><a href="#">مقالات</a></li>
+        <li><a href="#">اتصل بنا</a></li>
+    </ul>
+
+    <div class="language-switcher" id="langSwitcher">
+        <img src="https://flagcdn.com/w20/sa.png" alt="علم السعودية" id="langFlag">
+        <span class="language-text" id="langText">العربية</span>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-slider">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');">
+        <div class="overlay">
+            <h1></h1>
+            <p></p>
+            <a href="#contact" class="btn">تواصل معنا</a>
+        </div>
+    </div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');">
+        <div class="overlay">
+            <h1></h1>
+            <p></p>
+            <a href="#contact" class="btn">تواصل معنا</a>
+        </div>
+    </div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1465433045946-ba6506ce5a59?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');">
+        <div class="overlay">
+            <h1></h1>
+            <p></p>
+            <a href="#contact" class="btn">تواصل معنا</a>
+        </div>
+    </div>
+
+    <div class="slide-indicators" id="slideIndicators">
+        <div class="slide-indicator active"></div>
+        <div class="slide-indicator"></div>
+        <div class="slide-indicator"></div>
+    </div>
+</section>
+
+<script>
+// ناف بار شفاف
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    if(window.scrollY>50){navbar.classList.add('scrolled');}else{navbar.classList.remove('scrolled');}
+});
+
+// Hero Section مع كتابة النصوص حرف حرف لكل شريحة
+const slides = document.querySelectorAll('.hero-slider .slide');
+const indicators = document.querySelectorAll('.slide-indicator');
+let currentSlide = 0;
+
+const slideTexts = [
+    {
+        title: "شركة مقاولات الرياض",
+        desc: "الريادة في مجال البناء والتطوير العمراني في المملكة العربية السعودية. نحن نقدم حلولاً متكاملة تلبي أعلى معايير الجودة والسلامة."
+    },
+    {
+        title: "خبرة تفوق الأربعة عقود",
+        desc: "بخبرة تزيد عن 40 عاماً في مجال المقاولات والإنشاءات، نفخر بتقديم أفضل الخدمات لعملائنا الكرام في جميع أنحاء المملكة."
+    },
+    {
+        title: "التزامنا بالجودة والابتكار",
+        desc: "نستخدم أحدث التقنيات والمواد لضمان مشاريع تتسم بالمتانة والجمال والاستدامة، مع الالتزام بمعايير السلامة العالمية."
+    }
+];
+
+function typeWriter(element, text, speed=50, callback){
+    element.textContent="";
+    let i=0;
+    function typing(){
+        if(i<text.length){
+            element.textContent+=text.charAt(i);
+            i++;
+            setTimeout(typing,speed);
+        } else {if(callback) callback();}
+    }
+    typing();
+}
+
+function showSlide(slideIndex){
+    slides.forEach((s,i)=>{s.classList.remove('active');indicators[i].classList.remove('active');});
+    const slide = slides[slideIndex];
+    slide.classList.add('active'); indicators[slideIndex].classList.add('active');
+
+    const title = slide.querySelector('h1');
+    const desc = slide.querySelector('p');
+
+    typeWriter(title, slideTexts[slideIndex].title, 80, ()=>{
+        typeWriter(desc, slideTexts[slideIndex].desc, 30, ()=>{
+            setTimeout(()=>{
+                currentSlide = (currentSlide+1)%slides.length;
+                showSlide(currentSlide);
+            },1000);
+        });
+    });
+}
+
+window.addEventListener('load', ()=>{
+    showSlide(currentSlide);
+});
+</script>
+</body>
+</html>
